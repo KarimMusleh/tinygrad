@@ -168,7 +168,9 @@ replace_buffers = PatternMatcher([
             arg=sink.arg)),
   # remove CONTIGUOUS/DEVICE from kernel AST
   (UPat((Ops.CONTIGUOUS, Ops.MSELECT), src=(UPat.var("x"),)), lambda x: x),
+  # maybe I can remove this
   (UPat(Ops.VIEW, src=(UPat(Ops.DEVICE),), name="view"), lambda view: view.replace(src=())),
+  (UPat(Ops.CONST, src=(UPat(Ops.DEVICE),), name="const"), lambda const: const.replace(src=())),
   # passthrough ASSIGN (but let MSTACK process first)
   (UPat(Ops.ASSIGN, src=(UPat(GroupOp.All-{Ops.MSTACK}), UPat()), name="x"), lambda x: x.src[1]),
   # remove any BINDs from VIEWS

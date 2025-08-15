@@ -82,6 +82,7 @@ class TestBEAM(unittest.TestCase):
     a = Tensor.rand(16, 16)
     b = Tensor.rand(16, 16)
     realized_ast, _ = helper_realized_ast(a @ b)
+    print("BEEN HERE")
     actions_before = actions.copy()
     get_kernel_actions(Kernel(realized_ast))
     actions_after = actions.copy()
